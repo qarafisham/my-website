@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qarafi – IRM Supervisor</title>
+<meta name="description" content="Qarafi is an IRM Supervisor who reads books and watches YouTube in the time between.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1f3c;
+    --navy-2: #12305a;
+    --teal: #2cc3b3;
+    --teal-deep: #0f8f86;
+    --mist: #e8f1f5;
+    --muted: #a9bccf;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--navy);
+    color: var(--mist);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Header */
+  header { padding: 1.5rem 0; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .mark { font-family: var(--display); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+  nav a { text-decoration: none; color: var(--muted); margin-left: 1.5rem; }
+  nav a:hover { color: var(--teal); }
+
+  /* Hero */
+  .hero { padding: 4rem 0 5rem; }
+  .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(3.5rem, 11vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.5rem;
+  }
+  .role { font-family: var(--display); font-weight: 500; font-size: 1.4rem; color: var(--teal); margin: 0 0 1rem; }
+  .bio { max-width: 34rem; color: var(--muted); margin: 0 0 2rem; }
+  .btn {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--navy);
+    font-weight: 500;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .btn:hover { background: #55d8ca; }
+  .portrait {
+    justify-self: center;
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--teal);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 0 14px var(--navy-2);
+  }
+  .portrait span { font-family: var(--display); font-weight: 700; font-size: clamp(7rem, 20vw, 11rem); color: var(--navy); line-height: 1; }
+
+  /* Cards */
+  .work { background: var(--mist); color: var(--navy); padding: 5rem 0; }
+  .work h2, .contact h2 { font-family: var(--display); font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 2.5rem; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .card { background: #fff; border-radius: 18px; padding: 1.75rem; border-top: 6px solid var(--teal-deep); }
+  .card h3 { font-family: var(--display); font-size: 1.35rem; margin: 0 0 0.6rem; }
+  .card p { margin: 0; color: #3a5068; }
+  .card:nth-child(2) { border-top-color: var(--navy-2); }
+  .card:nth-child(3) { border-top-color: var(--teal); }
+
+  /* Contact */
+  .contact { padding: 5rem 0 4rem; }
+  .contact p { max-width: 32rem; color: var(--muted); margin: -1rem 0 2rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; padding: 0; margin: 0; }
+  .links a {
+    display: inline-block;
+    border: 2px solid var(--teal);
+    color: var(--mist);
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .links a:hover { background: var(--teal); color: var(--navy); }
+
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--navy-2); }
+
+  /* Mobile */
+  @media (max-width: 800px) {
+    .hero { padding: 2rem 0 3.5rem; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .portrait { order: -1; width: 160px; box-shadow: 0 0 0 8px var(--navy-2); justify-self: start; }
+    .portrait span { font-size: 5.5rem; }
+    .cards { grid-template-columns: 1fr; }
+    .work, .contact { padding: 3.5rem 0; }
+    nav a { margin-left: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">Qarafi</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="about">
+    <div class="wrap">
+      <div>
+        <p class="role">IRM Supervisor</p>
+        <h1>Qarafi</h1>
+        <p class="bio">I supervise IRM work and keep the team steady when things get busy. Off the clock, I read books and watch YouTube, usually learning something I can use on Monday.</p>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="portrait" aria-hidden="true"><span>Q</span></div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <h2>What I do</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Leading the team</h3>
+          <p>I set clear priorities, support my people, and make sure everyone knows what good work looks like.</p>
+        </article>
+        <article class="card">
+          <h3>Managing risk and process</h3>
+          <p>I spot problems early, tighten the process, and keep reporting accurate and on time.</p>
+        </article>
+        <article class="card">
+          <h3>Reading and watching</h3>
+          <p>Books and YouTube are how I recharge and pick up new ideas, from management to anything curious.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Let’s talk</h2>
+      <p>Send a message on whichever channel suits you.</p>
+      <ul class="links">
+        <li><a href="mailto:your.email@example.com">Email</a></li>
+        <li><a href="https://www.instagram.com/your_handle" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Qarafi</div>
+</footer>
+
+</body>
+</html>
